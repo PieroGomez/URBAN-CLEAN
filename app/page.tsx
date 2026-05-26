@@ -355,6 +355,87 @@ export default function Home() {
 
       </section>
 
+      {/* GALLERY */}
+      <section
+        id="galeria"
+        className="py-32 px-6"
+      >
+
+        <div className="max-w-7xl mx-auto">
+
+          <div className="text-center mb-20">
+
+            <h2 className="text-5xl font-bold">
+              Antes y Después
+            </h2>
+
+            <p className="text-gray-400 mt-6 text-lg">
+              Resultados reales de nuestros servicios.
+            </p>
+
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div className="overflow-hidden rounded-3xl">
+              <Image
+                src="/gallery/antes1.jpg"
+                alt="Antes"
+                width={800}
+                height={600}
+                className="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+
+            <div className="overflow-hidden rounded-3xl">
+              <Image
+                src="/gallery/despues1.jpg"
+                alt="Después"
+                width={800}
+                height={600}
+                className="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* CONTACT */}
+      <section
+        id="contacto"
+        className="py-32 px-6 bg-[#0a0a0a]"
+      >
+
+        <div className="max-w-5xl mx-auto text-center">
+
+          <h2 className="text-5xl font-bold">
+            Contáctanos
+          </h2>
+
+          <p className="mt-6 text-gray-400 text-lg">
+            Solicita una cotización rápida por WhatsApp.
+          </p>
+
+          <a
+            href="https://wa.me/51999999999"
+            target="_blank"
+            className="inline-block mt-10 bg-green-500 px-10 py-5 rounded-2xl text-white font-bold hover:scale-105 transition duration-300"
+          >
+            Ir a WhatsApp
+          </a>
+
+        </div>
+
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-white/10 py-10 text-center text-gray-500">
+        © 2026 Urban Clean — Todos los derechos reservados
+      </footer>
+
     </main>
   );
 }
