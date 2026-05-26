@@ -88,7 +88,8 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
 
-          <a href="#" className="flex items-center gap-4">
+          {/* LOGO */}
+          <a href="#inicio" className="flex items-center gap-4">
 
             <Image
               src="/logo.png"
@@ -103,6 +104,7 @@ export default function Home() {
 
           </a>
 
+          {/* DESKTOP MENU */}
           <ul className="hidden md:flex gap-8 text-gray-300">
 
             <li>
@@ -124,6 +126,12 @@ export default function Home() {
             </li>
 
             <li>
+              <a href="#testimonios" className="hover:text-white transition">
+                Testimonios
+              </a>
+            </li>
+
+            <li>
               <a href="#contacto" className="hover:text-white transition">
                 Contacto
               </a>
@@ -131,6 +139,7 @@ export default function Home() {
 
           </ul>
 
+          {/* MOBILE BUTTON */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden"
@@ -140,6 +149,7 @@ export default function Home() {
 
         </div>
 
+        {/* MOBILE MENU */}
         <AnimatePresence>
 
           {menuOpen && (
@@ -153,19 +163,43 @@ export default function Home() {
 
               <div className="flex flex-col p-6 gap-6 text-lg">
 
-                <a href="#inicio" onClick={() => setMenuOpen(false)}>
+                <a
+                  href="#inicio"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
                   Inicio
                 </a>
 
-                <a href="#servicios" onClick={() => setMenuOpen(false)}>
+                <a
+                  href="#servicios"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
                   Servicios
                 </a>
 
-                <a href="#galeria" onClick={() => setMenuOpen(false)}>
+                <a
+                  href="#galeria"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
                   Galería
                 </a>
 
-                <a href="#contacto" onClick={() => setMenuOpen(false)}>
+                <a
+                  href="#testimonios"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
+                  Testimonios
+                </a>
+
+                <a
+                  href="#contacto"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
                   Contacto
                 </a>
 
@@ -214,6 +248,31 @@ export default function Home() {
         >
           Limpieza Profesional
         </motion.p>
+
+        {/* HERO BUTTONS */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="mt-10 flex gap-4 flex-wrap justify-center"
+        >
+
+          <a
+            href="https://wa.me/51999999999"
+            target="_blank"
+            className="bg-green-500 text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 transition duration-300"
+          >
+            WhatsApp
+          </a>
+
+          <a
+            href="#servicios"
+            className="border border-white px-8 py-4 rounded-2xl hover:bg-white hover:text-black transition duration-300"
+          >
+            Ver Servicios
+          </a>
+
+        </motion.div>
 
       </section>
 
@@ -311,10 +370,152 @@ export default function Home() {
 
       </section>
 
-      {/* CONTACT FORM */}
+      {/* GALLERY */}
+      <section
+        id="galeria"
+        className="py-32 px-6"
+      >
+
+        <div className="max-w-7xl mx-auto">
+
+          <div className="text-center mb-20">
+
+            <h2 className="text-5xl font-bold">
+              Antes y Después
+            </h2>
+
+            <p className="text-gray-400 mt-6 text-lg">
+              Resultados reales de nuestros servicios.
+            </p>
+
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div className="overflow-hidden rounded-3xl">
+              <Image
+                src="/gallery/antes1.jpg"
+                alt="Antes"
+                width={800}
+                height={600}
+                className="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+
+            <div className="overflow-hidden rounded-3xl">
+              <Image
+                src="/gallery/despues1.jpg"
+                alt="Después"
+                width={800}
+                height={600}
+                className="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section
+        id="testimonios"
+        className="py-32 px-6 bg-[#0f0f0f]"
+      >
+
+        <div className="max-w-7xl mx-auto">
+
+          <div className="text-center mb-20">
+
+            <h2 className="text-5xl font-bold">
+              Lo que dicen nuestros clientes
+            </h2>
+
+            <p className="text-gray-400 mt-6 text-lg">
+              Opiniones reales sobre nuestros servicios.
+            </p>
+
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="bg-white/5 border border-white/10 rounded-3xl p-8"
+            >
+
+              <div className="text-yellow-400 text-2xl mb-4">
+                ★★★★★
+              </div>
+
+              <p className="text-gray-300 leading-8">
+                “Excelente servicio, dejaron mi oficina impecable y fueron muy puntuales.”
+              </p>
+
+              <h4 className="mt-6 font-bold text-xl">
+                Carlos R.
+              </h4>
+
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true }}
+              className="bg-white/5 border border-white/10 rounded-3xl p-8"
+            >
+
+              <div className="text-yellow-400 text-2xl mb-4">
+                ★★★★★
+              </div>
+
+              <p className="text-gray-300 leading-8">
+                “Muy profesionales y rápidos. Mi departamento quedó como nuevo.”
+              </p>
+
+              <h4 className="mt-6 font-bold text-xl">
+                Andrea M.
+              </h4>
+
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9 }}
+              viewport={{ once: true }}
+              className="bg-white/5 border border-white/10 rounded-3xl p-8"
+            >
+
+              <div className="text-yellow-400 text-2xl mb-4">
+                ★★★★★
+              </div>
+
+              <p className="text-gray-300 leading-8">
+                “La mejor experiencia que tuve con una empresa de limpieza.”
+              </p>
+
+              <h4 className="mt-6 font-bold text-xl">
+                Mariana T.
+              </h4>
+
+            </motion.div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* CONTACT */}
       <section
         id="contacto"
-        className="py-32 px-6"
+        className="py-32 px-6 bg-[#0a0a0a]"
       >
 
         <div className="max-w-4xl mx-auto">
@@ -371,6 +572,19 @@ export default function Home() {
             </button>
 
           </motion.form>
+
+          {/* WHATSAPP BUTTON */}
+          <div className="text-center mt-10">
+
+            <a
+              href="https://wa.me/51999999999"
+              target="_blank"
+              className="inline-block bg-green-500 px-10 py-5 rounded-2xl text-white font-bold hover:scale-105 transition duration-300"
+            >
+              Ir a WhatsApp
+            </a>
+
+          </div>
 
         </div>
 
