@@ -88,7 +88,6 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
 
-          {/* LOGO */}
           <a href="#" className="flex items-center gap-4">
 
             <Image
@@ -104,7 +103,6 @@ export default function Home() {
 
           </a>
 
-          {/* DESKTOP MENU */}
           <ul className="hidden md:flex gap-8 text-gray-300">
 
             <li>
@@ -133,7 +131,6 @@ export default function Home() {
 
           </ul>
 
-          {/* MOBILE BUTTON */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden"
@@ -143,7 +140,6 @@ export default function Home() {
 
         </div>
 
-        {/* MOBILE MENU */}
         <AnimatePresence>
 
           {menuOpen && (
@@ -157,35 +153,19 @@ export default function Home() {
 
               <div className="flex flex-col p-6 gap-6 text-lg">
 
-                <a
-                  href="#inicio"
-                  onClick={() => setMenuOpen(false)}
-                  className="hover:text-gray-400"
-                >
+                <a href="#inicio" onClick={() => setMenuOpen(false)}>
                   Inicio
                 </a>
 
-                <a
-                  href="#servicios"
-                  onClick={() => setMenuOpen(false)}
-                  className="hover:text-gray-400"
-                >
+                <a href="#servicios" onClick={() => setMenuOpen(false)}>
                   Servicios
                 </a>
 
-                <a
-                  href="#galeria"
-                  onClick={() => setMenuOpen(false)}
-                  className="hover:text-gray-400"
-                >
+                <a href="#galeria" onClick={() => setMenuOpen(false)}>
                   Galería
                 </a>
 
-                <a
-                  href="#contacto"
-                  onClick={() => setMenuOpen(false)}
-                  className="hover:text-gray-400"
-                >
+                <a href="#contacto" onClick={() => setMenuOpen(false)}>
                   Contacto
                 </a>
 
@@ -234,30 +214,6 @@ export default function Home() {
         >
           Limpieza Profesional
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="mt-10 flex gap-4 flex-wrap justify-center"
-        >
-
-          <a
-            href="https://wa.me/51999999999"
-            target="_blank"
-            className="bg-white text-black px-8 py-4 rounded-2xl font-bold hover:scale-105 transition duration-300"
-          >
-            Cotizar Ahora
-          </a>
-
-          <a
-            href="#servicios"
-            className="border border-white px-8 py-4 rounded-2xl hover:bg-white hover:text-black transition duration-300"
-          >
-            Ver Servicios
-          </a>
-
-        </motion.div>
 
       </section>
 
@@ -355,171 +311,66 @@ export default function Home() {
 
       </section>
 
-      {/* GALLERY */}
+      {/* CONTACT FORM */}
       <section
-        id="galeria"
+        id="contacto"
         className="py-32 px-6"
       >
 
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-4xl mx-auto">
 
-          <div className="text-center mb-20">
+          <div className="text-center mb-16">
 
             <h2 className="text-5xl font-bold">
-              Antes y Después
+              Solicita una Cotización
             </h2>
 
             <p className="text-gray-400 mt-6 text-lg">
-              Resultados reales de nuestros servicios.
+              Déjanos tus datos y nos pondremos en contacto contigo.
             </p>
 
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-            <div className="overflow-hidden rounded-3xl">
-              <Image
-                src="/gallery/antes1.jpg"
-                alt="Antes"
-                width={800}
-                height={600}
-                className="w-full h-full object-cover hover:scale-105 transition duration-500"
-              />
-            </div>
-
-            <div className="overflow-hidden rounded-3xl">
-              <Image
-                src="/gallery/despues1.jpg"
-                alt="Después"
-                width={800}
-                height={600}
-                className="w-full h-full object-cover hover:scale-105 transition duration-500"
-              />
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section className="py-32 px-6 bg-[#0f0f0f]">
-
-        <div className="max-w-7xl mx-auto">
-
-          <div className="text-center mb-20">
-
-            <h2 className="text-5xl font-bold">
-              Lo que dicen nuestros clientes
-            </h2>
-
-            <p className="text-gray-400 mt-6 text-lg">
-              Opiniones reales sobre nuestros servicios.
-            </p>
-
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-            {/* CARD 1 */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="bg-white/5 border border-white/10 rounded-3xl p-8"
-            >
-
-              <div className="flex mb-4 text-yellow-400 text-2xl">
-                ★★★★★
-              </div>
-
-              <p className="text-gray-300 leading-8">
-                “Excelente servicio, dejaron mi oficina impecable y fueron muy puntuales.”
-              </p>
-
-              <h4 className="mt-6 font-bold text-xl">
-                Carlos R.
-              </h4>
-
-            </motion.div>
-
-            {/* CARD 2 */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              viewport={{ once: true }}
-              className="bg-white/5 border border-white/10 rounded-3xl p-8"
-            >
-
-              <div className="flex mb-4 text-yellow-400 text-2xl">
-                ★★★★★
-              </div>
-
-              <p className="text-gray-300 leading-8">
-                “Muy profesionales y rápidos. Mi departamento quedó como nuevo.”
-              </p>
-
-              <h4 className="mt-6 font-bold text-xl">
-                Andrea M.
-              </h4>
-
-            </motion.div>
-
-            {/* CARD 3 */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9 }}
-              viewport={{ once: true }}
-              className="bg-white/5 border border-white/10 rounded-3xl p-8"
-            >
-
-              <div className="flex mb-4 text-yellow-400 text-2xl">
-                ★★★★★
-              </div>
-
-              <p className="text-gray-300 leading-8">
-                “La mejor experiencia que tuve con una empresa de limpieza.”
-              </p>
-
-              <h4 className="mt-6 font-bold text-xl">
-                Mariana T.
-              </h4>
-
-            </motion.div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* CONTACT */}
-      <section
-        id="contacto"
-        className="py-32 px-6 bg-[#0a0a0a]"
-      >
-
-        <div className="max-w-5xl mx-auto text-center">
-
-          <h2 className="text-5xl font-bold">
-            Contáctanos
-          </h2>
-
-          <p className="mt-6 text-gray-400 text-lg">
-            Solicita una cotización rápida por WhatsApp.
-          </p>
-
-          <a
-            href="https://wa.me/51999999999"
-            target="_blank"
-            className="inline-block mt-10 bg-green-500 px-10 py-5 rounded-2xl text-white font-bold hover:scale-105 transition duration-300"
+          <motion.form
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="bg-white/5 border border-white/10 rounded-3xl p-10 space-y-6"
           >
-            Ir a WhatsApp
-          </a>
+
+            <input
+              type="text"
+              placeholder="Nombre Completo"
+              className="w-full bg-black border border-white/10 rounded-2xl p-5 outline-none focus:border-white transition"
+            />
+
+            <input
+              type="tel"
+              placeholder="Número de Teléfono"
+              className="w-full bg-black border border-white/10 rounded-2xl p-5 outline-none focus:border-white transition"
+            />
+
+            <input
+              type="text"
+              placeholder="Tipo de Servicio"
+              className="w-full bg-black border border-white/10 rounded-2xl p-5 outline-none focus:border-white transition"
+            />
+
+            <textarea
+              placeholder="Escribe aquí los detalles..."
+              rows={6}
+              className="w-full bg-black border border-white/10 rounded-2xl p-5 outline-none focus:border-white transition"
+            />
+
+            <button
+              type="submit"
+              className="w-full bg-white text-black py-5 rounded-2xl font-bold hover:scale-[1.02] transition duration-300"
+            >
+              Enviar Solicitud
+            </button>
+
+          </motion.form>
 
         </div>
 
