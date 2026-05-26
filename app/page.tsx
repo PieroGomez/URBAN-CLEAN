@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
+
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 import {
   Building2,
@@ -12,6 +14,8 @@ import {
   Clock3,
   Star,
   Users,
+  Menu,
+  X,
 } from "lucide-react";
 
 const services = [
@@ -71,6 +75,8 @@ const stats = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <main className="min-h-screen bg-black text-white overflow-x-hidden scroll-smooth">
 
@@ -82,6 +88,7 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
 
+          {/* LOGO */}
           <a href="#" className="flex items-center gap-4">
 
             <Image
@@ -91,12 +98,13 @@ export default function Home() {
               height={55}
             />
 
-            <h1 className="text-white text-2xl font-extrabold tracking-[0.3em]">
+            <h1 className="text-white text-xl md:text-2xl font-extrabold tracking-[0.3em]">
               URBAN CLEAN
             </h1>
 
           </a>
 
+          {/* DESKTOP MENU */}
           <ul className="hidden md:flex gap-8 text-gray-300">
 
             <li>
@@ -125,7 +133,69 @@ export default function Home() {
 
           </ul>
 
+          {/* MOBILE BUTTON */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden"
+          >
+            {menuOpen ? <X size={30} /> : <Menu size={30} />}
+          </button>
+
         </div>
+
+        {/* MOBILE MENU */}
+        <AnimatePresence>
+
+          {menuOpen && (
+
+            <motion.div
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -30 }}
+              className="md:hidden bg-black border-t border-white/10"
+            >
+
+              <div className="flex flex-col p-6 gap-6 text-lg">
+
+                <a
+                  href="#inicio"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
+                  Inicio
+                </a>
+
+                <a
+                  href="#servicios"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
+                  Servicios
+                </a>
+
+                <a
+                  href="#galeria"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
+                  Galería
+                </a>
+
+                <a
+                  href="#contacto"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-gray-400"
+                >
+                  Contacto
+                </a>
+
+              </div>
+
+            </motion.div>
+
+          )}
+
+        </AnimatePresence>
 
       </nav>
 
@@ -150,7 +220,7 @@ export default function Home() {
             className="mb-8"
           />
 
-          <h1 className="text-6xl md:text-8xl font-extrabold tracking-[0.3em]">
+          <h1 className="text-5xl md:text-8xl font-extrabold tracking-[0.2em]">
             URBAN CLEAN
           </h1>
 
@@ -160,7 +230,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-6 text-gray-400 text-xl md:text-2xl"
+          className="mt-6 text-gray-400 text-lg md:text-2xl"
         >
           Limpieza Profesional
         </motion.p>
@@ -284,87 +354,6 @@ export default function Home() {
         </div>
 
       </section>
-
-      {/* GALLERY */}
-      <section
-        id="galeria"
-        className="py-32 px-6"
-      >
-
-        <div className="max-w-7xl mx-auto">
-
-          <div className="text-center mb-20">
-
-            <h2 className="text-5xl font-bold">
-              Antes y Después
-            </h2>
-
-            <p className="text-gray-400 mt-6 text-lg">
-              Resultados reales de nuestros servicios.
-            </p>
-
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-            <div className="overflow-hidden rounded-3xl">
-              <Image
-                src="/gallery/antes1.jpg"
-                alt="Antes"
-                width={800}
-                height={600}
-                className="w-full h-full object-cover hover:scale-105 transition duration-500"
-              />
-            </div>
-
-            <div className="overflow-hidden rounded-3xl">
-              <Image
-                src="/gallery/despues1.jpg"
-                alt="Después"
-                width={800}
-                height={600}
-                className="w-full h-full object-cover hover:scale-105 transition duration-500"
-              />
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* CONTACT */}
-      <section
-        id="contacto"
-        className="py-32 px-6 bg-[#0a0a0a]"
-      >
-
-        <div className="max-w-5xl mx-auto text-center">
-
-          <h2 className="text-5xl font-bold">
-            Contáctanos
-          </h2>
-
-          <p className="mt-6 text-gray-400 text-lg">
-            Solicita una cotización rápida por WhatsApp.
-          </p>
-
-          <a
-            href="https://wa.me/51999999999"
-            target="_blank"
-            className="inline-block mt-10 bg-green-500 px-10 py-5 rounded-2xl text-white font-bold hover:scale-105 transition duration-300"
-          >
-            Ir a WhatsApp
-          </a>
-
-        </div>
-
-      </section>
-
-      {/* FOOTER */}
-      <footer className="border-t border-white/10 py-10 text-center text-gray-500">
-        © 2026 Urban Clean — Todos los derechos reservados
-      </footer>
 
     </main>
   );
