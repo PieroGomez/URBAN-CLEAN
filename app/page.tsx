@@ -577,6 +577,39 @@ export default function Home() {
 
       </section>
 
+      {/* MAP */}
+      <section className="py-32 px-6 bg-[#0f0f0f]">
+
+        <div className="max-w-7xl mx-auto">
+
+          <div className="text-center mb-16">
+
+            <h2 className="text-5xl font-bold">
+              Nuestra Ubicación
+            </h2>
+
+            <p className="text-gray-400 mt-6 text-lg">
+              Atención profesional en tu zona.
+            </p>
+
+          </div>
+
+          <div className="rounded-3xl overflow-hidden border border-white/10">
+
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d488.1134747198152!2d-77.10813533034441!3d-11.841727528563009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105d5bc6021b983%3A0x26ca972f316ea691!2sTerno%20Manuel!5e0!3m2!1ses-419!2spe!4v1779769999004!5m2!1ses-419!2spe"
+              width="100%"
+              height="500"
+              loading="lazy"
+              className="w-full"
+            />
+
+          </div>
+
+        </div>
+
+      </section>
+
       {/* FLOATING WHATSAPP */}
       <a
         href="https://wa.me/51999999999"
