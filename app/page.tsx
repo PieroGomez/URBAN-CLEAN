@@ -403,6 +403,100 @@ export default function Home() {
 
       </section>
 
+      {/* TESTIMONIALS */}
+      <section className="py-32 px-6 bg-[#0f0f0f]">
+
+        <div className="max-w-7xl mx-auto">
+
+          <div className="text-center mb-20">
+
+            <h2 className="text-5xl font-bold">
+              Lo que dicen nuestros clientes
+            </h2>
+
+            <p className="text-gray-400 mt-6 text-lg">
+              Opiniones reales sobre nuestros servicios.
+            </p>
+
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            {/* CARD 1 */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="bg-white/5 border border-white/10 rounded-3xl p-8"
+            >
+
+              <div className="flex mb-4 text-yellow-400 text-2xl">
+                ★★★★★
+              </div>
+
+              <p className="text-gray-300 leading-8">
+                “Excelente servicio, dejaron mi oficina impecable y fueron muy puntuales.”
+              </p>
+
+              <h4 className="mt-6 font-bold text-xl">
+                Carlos R.
+              </h4>
+
+            </motion.div>
+
+            {/* CARD 2 */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true }}
+              className="bg-white/5 border border-white/10 rounded-3xl p-8"
+            >
+
+              <div className="flex mb-4 text-yellow-400 text-2xl">
+                ★★★★★
+              </div>
+
+              <p className="text-gray-300 leading-8">
+                “Muy profesionales y rápidos. Mi departamento quedó como nuevo.”
+              </p>
+
+              <h4 className="mt-6 font-bold text-xl">
+                Andrea M.
+              </h4>
+
+            </motion.div>
+
+            {/* CARD 3 */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9 }}
+              viewport={{ once: true }}
+              className="bg-white/5 border border-white/10 rounded-3xl p-8"
+            >
+
+              <div className="flex mb-4 text-yellow-400 text-2xl">
+                ★★★★★
+              </div>
+
+              <p className="text-gray-300 leading-8">
+                “La mejor experiencia que tuve con una empresa de limpieza.”
+              </p>
+
+              <h4 className="mt-6 font-bold text-xl">
+                Mariana T.
+              </h4>
+
+            </motion.div>
+
+          </div>
+
+        </div>
+
+      </section>
+
       {/* CONTACT */}
       <section
         id="contacto"
